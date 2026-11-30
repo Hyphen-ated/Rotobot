@@ -239,6 +239,10 @@ public class PickCommand extends ListenerAdapter {
                 firstChangedSeat = seat;
                 draft.pickedCards.add(cardLower);
                 draft.picks.get(seat-1).add(cardLower);
+                if (idx % 8 == 0) {
+                    int round = row + 1;
+                    message.append("__Round " + round + "__\n");
+                }
                 message.append(username + " picks [" + card + "](" + scryfallUrl(card) + ")");
 
                 break;
@@ -335,6 +339,11 @@ public class PickCommand extends ListenerAdapter {
                         message.append("\n<@" + preloaderId + "> preloaded \"" + preloadCard + "\" but " + sniperName + " sniped it");
                         playerPreloads.clear(); //all their preloads are now invalid if they got sniped
                         break;
+                    }
+
+                    if (i % 8 == 0) {
+                        int round = row + 1;
+                        message.append("\n__Round " + round + "__");
                     }
                     draft.pickedCards.add(preloadLower);
                     draft.picks.get(seat-1).add(preloadLower);
