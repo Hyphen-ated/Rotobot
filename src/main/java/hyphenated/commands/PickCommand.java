@@ -540,11 +540,18 @@ public class PickCommand extends ListenerAdapter {
             // they've all been picked, so draw them all with a fancy unicode X
             // (if someone is struggling to pick a card and it's because the card was already picked and they don't know,
             // this helps them know)
+            // why don't we do this all the time? a bunch of X's adds clutter at the times when the player is not actually
+            // confused and doesn't care about already-picked cards
             for (String name : nameCandidates) {
                 options.add(new Command.Choice("❌" + name, name));
             }
         } else {
-            // show only the unpicked ones
+            // if they've typed the exact name of a picked card, show that card with the unicode X
+            if(draft.pickedCards.contains(lowerValue)) {
+                String name = Rotobot.cardsLowerToCaps.get(lowerValue);
+                options.add(new Command.Choice("❌" + name, name));
+            }
+            // and show the unpicked candidates regardless
             for (String name : unpickedCandidates) {
                 options.add(new Command.Choice(name, name));
             }
