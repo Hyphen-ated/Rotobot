@@ -171,6 +171,7 @@ public class Rotobot {
                 cardName = Junidecode.unidecode(cardName);
 
                 String setCode = cardJson.get("set").getAsString();
+                String setType = cardJson.get("set_type").getAsString();
 
                 String layout = cardJson.get("layout").getAsString();
                 if (layoutsToIgnoreBack.contains(layout)) {
@@ -187,6 +188,10 @@ public class Rotobot {
                     continue;
                 }
 
+                if ("memorabilia".equals(setType)) {
+                    // memorabilia is similar to tokens in that it can have the same name as a card, like "spider-verse" https://api.scryfall.com/cards/0f5555eb-94f1-4cad-9cea-f6fe68d6e5ac
+                    continue;
+                }
                 if ("meld".equals(layout)) {
                     // if we are the back side of a meld card, we're not legal. but there's no clean easy check for that.
                     // we have to look at the "all_parts" and see if there's a meld_result with the same name.
